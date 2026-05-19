@@ -1,0 +1,26 @@
+workflows:
+  ios-workflow:
+    name: Klasplus iOS Build
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Build iOS (sin firma - simulador)
+        script: |
+          xcodebuild \
+            -project Klasplus.xcodeproj \
+            -scheme Klasplus \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+    artifacts:
+      - build/Build/Products/**/*.app
+    publishing:
+      email:
+        recipients:
+          - sedeamarca.andres@correounivalle.edu.co
+        notify:
+          success: true
+          failure: true
